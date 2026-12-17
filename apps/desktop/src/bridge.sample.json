@@ -1,0 +1,60 @@
+{
+  "captures": [
+    {
+      "Captured": {
+        "label": "Mouse 4",
+        "trigger": {
+          "Mouse": "X1"
+        }
+      }
+    },
+    "Cancelled",
+    {
+      "Rejected": "HotkeyNotAllowed"
+    }
+  ],
+  "error": {
+    "code": "NoTarget",
+    "context": null
+  },
+  "state": {
+    "block": null,
+    "config": {
+      "click_button": "Left",
+      "cps": 14.0,
+      "focus_check_enabled": false,
+      "hold_ms": 25,
+      "hotkey": {
+        "label": "F",
+        "trigger": {
+          "Key": 70
+        }
+      },
+      "language": "System",
+      "mode": "Hold",
+      "randomizer_enabled": false,
+      "randomizer_strength": 0.1
+    },
+    "last_stop": "User",
+    "limits": {
+      "cps_max": 22.0,
+      "cps_min": 1.0,
+      "cps_step": 0.1,
+      "hold_ms_max": 100,
+      "hold_ms_min": 1,
+      "randomizer_max": 0.25,
+      "rule_cps_limit": 14.0
+    },
+    "over_rule_limit": false,
+    "permissions": {
+      "accessibility": true,
+      "input_monitoring": true
+    },
+    "phase": "Idle",
+    "platform": "windows",
+    "revision": 2,
+    "selecting_target": false,
+    "settings_error": false,
+    "target_name": null
+  }
+}

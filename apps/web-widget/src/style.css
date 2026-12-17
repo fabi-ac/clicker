@@ -1,0 +1,351 @@
+/* Schriften der Website fabi.ac (alle OFL, Lizenztexte in public/licenses). ?no-inline hält auch
+   die kleine Monocraft-Datei als eigene Datei, weil die CSP data: für Schriften verbietet. */
+@font-face {
+  font-family: Commissioner;
+  src: url("./fonts/body.woff2?no-inline") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("./fonts/mono.woff2?no-inline") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Silkscreen;
+  src: url("./fonts/pixel.woff2?no-inline") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Monocraft;
+  src: url("./fonts/brand.woff2?no-inline") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E, U+61-63, U+66, U+69;
+}
+
+:root {
+  color-scheme: dark;
+  --base: #101013;
+  --panel: #1b1b20;
+  --line: #35353d;
+  --text: #fafafd;
+  --light: #bcbcc7;
+  --red: #ff4557;
+  --red-button: #d62940;
+  --red-edge: #ed3a4e;
+  --button: #28282f;
+  --button-edge: #43434c;
+  --active: #55dfaa;
+  --error: #ff7180;
+  --hint: #e6c286;
+  --focus: #ffc454;
+
+  --font-sans: Commissioner, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  --font-pixel: Silkscreen, ui-monospace, monospace;
+  --font-brand: Monocraft, "Source Code Pro", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--text);
+  font: 15px/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 12px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: url("./assets/mark.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.wordmark {
+  margin: 0;
+  font: 400 18px/1 var(--font-brand);
+}
+.wordmark-sub {
+  color: var(--light);
+  font: 700 11px/1 var(--font-pixel);
+  text-transform: uppercase;
+}
+
+.panel {
+  min-width: 0;
+  padding: 14px 12px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+.section-title {
+  margin: 0 0 12px;
+  color: var(--light);
+  font: 700 12px/1.3 var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0;
+}
+.version {
+  margin-bottom: 12px;
+  font: 400 14px/1.4 var(--font-mono);
+}
+.status {
+  margin-bottom: 10px;
+}
+.status-error {
+  color: var(--error);
+}
+.status-hint,
+.notice {
+  color: var(--hint);
+}
+.notice {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.hint {
+  margin: 10px 0 14px;
+  color: var(--light);
+  font-size: 13px;
+}
+.text-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text-link:hover {
+  color: var(--red);
+}
+
+/* Downloads */
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+}
+.download {
+  min-width: 0;
+}
+.caption {
+  margin-top: 8px;
+  font: 400 12px/1.3 var(--font-mono);
+}
+.caption-active {
+  color: var(--active);
+}
+.caption-error {
+  color: var(--error);
+}
+
+/* Knöpfe wie auf der Website: harte Kanten, gedrückt 2 px nach unten. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--button);
+  border: 2px solid var(--button-edge);
+  box-shadow:
+    inset 0 2px #ffffff10,
+    inset 0 -4px #19191e,
+    0 3px #09090c;
+  color: var(--text);
+  font: 700 12px/1.3 var(--font-pixel);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: 1px 2px #0005;
+  letter-spacing: -0.025em;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #393940;
+  border-color: #62626a;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+.btn-red {
+  background: var(--red-button);
+  border-color: var(--red-edge);
+  box-shadow:
+    inset 0 2px #ff5b6b,
+    inset 0 -4px #99172a,
+    0 3px #470d16;
+}
+.btn-red:hover {
+  background: #e23449;
+  border-color: #ff6574;
+}
+.btn-big {
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+/* CPS-Tester */
+.pad {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 190px;
+  padding: 16px 8px;
+  background: var(--base);
+  border: 2px solid var(--button-edge);
+  box-shadow: 0 3px #09090c;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.pad:active {
+  transform: translateY(2px);
+  background: #17171b;
+}
+.pad[data-state="running"] {
+  border-color: var(--red-edge);
+}
+.pad[data-state="done"] {
+  border-color: var(--active);
+  cursor: default;
+}
+.pad[data-state="done"]:active {
+  transform: none;
+  background: var(--base);
+}
+.pad-state {
+  color: var(--light);
+  font: 700 12px/1.3 var(--font-pixel);
+  text-transform: uppercase;
+}
+.cps-value {
+  font: 700 clamp(52px, 18vw, 96px) / 1.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.pad[data-state="done"] .cps-value {
+  color: var(--active);
+}
+.cps-unit {
+  color: var(--light);
+  font: 400 12px/1.3 var(--font-mono);
+}
+.time-bar {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 14px;
+  appearance: none;
+  background: var(--base);
+  border: 2px solid var(--line);
+  color: var(--red);
+}
+.time-bar::-webkit-progress-bar {
+  background: var(--base);
+}
+.time-bar::-webkit-progress-value {
+  background: var(--red);
+}
+.time-bar::-moz-progress-bar {
+  background: var(--red);
+}
+.time-left {
+  margin-top: 8px;
+  color: var(--light);
+  font: 400 13px/1.3 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.result {
+  min-height: 1.5em;
+  margin-top: 8px;
+  color: var(--active);
+  font: 700 15px/1.4 var(--font-mono);
+}
+.result:not(:empty) {
+  animation: pop 0.25s ease-out;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (min-width: 480px) {
+  .app {
+    gap: 20px;
+    padding: 16px 16px 24px;
+  }
+  .panel {
+    padding: 18px 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .btn:active,
+  .pad:active {
+    transform: none;
+  }
+}

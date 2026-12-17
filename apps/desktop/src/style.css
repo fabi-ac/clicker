@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* Schriften der Website fabi.ac (alle OFL, Lizenztexte in src/fonts). ?no-inline hält auch
+   die kleine Monocraft-Datei als eigene Datei, weil die CSP data: für Schriften verbietet. */
+@font-face {
+  font-family: Commissioner;
+  src: url("./fonts/body.woff2?no-inline") format("woff2");
+  font-weight: 400 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("./fonts/mono.woff2?no-inline") format("woff2");
+  font-weight: 200 900;
+  font-display: block;
+}
+@font-face {
+  font-family: Silkscreen;
+  src: url("./fonts/pixel.woff2?no-inline") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: Monocraft;
+  src: url("./fonts/brand.woff2?no-inline") format("woff2");
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+2E, U+61-63, U+66, U+69;
+}
+
+@theme {
+  --color-base: #101013;
+  --color-panel: #1b1b20;
+  --color-line: #35353d;
+  --color-text: #fafafd;
+  --color-light: #bcbcc7;
+  --color-red: #ff4557;
+  --color-red-button: #d62940;
+  --color-red-edge: #ed3a4e;
+  --color-button: #28282f;
+  --color-button-edge: #43434c;
+  --color-active: #55dfaa;
+  --color-error: #ff7180;
+  --color-hint: #e6c286;
+  --color-focus: #ffc454;
+  --radius-none: 0;
+
+  --font-sans: Commissioner, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  --font-pixel: Silkscreen, ui-monospace, monospace;
+  --font-brand: Monocraft, "Source Code Pro", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-base);
+  color: var(--color-text);
+  font: 13px/1.3 var(--font-sans);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Knöpfe wie auf der Website: harte Kanten, gedrückt 2 px nach unten. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 3px 10px;
+    background: var(--color-button);
+    border: 2px solid var(--color-button-edge);
+    box-shadow:
+      inset 0 2px #ffffff10,
+      inset 0 -4px #19191e,
+      0 3px #09090c;
+    color: var(--color-text);
+    font: 700 11px/1.3 var(--font-pixel);
+    text-transform: uppercase;
+    text-shadow: 1px 2px #0005;
+    white-space: nowrap;
+    letter-spacing: -0.025em;
+    cursor: pointer;
+  }
+  .btn:hover:not(:disabled) {
+    background: #393940;
+    border-color: #62626a;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-red {
+    background: var(--color-red-button);
+    border-color: var(--color-red-edge);
+    box-shadow:
+      inset 0 2px #ff5b6b,
+      inset 0 -4px #99172a,
+      0 3px #470d16;
+  }
+  .btn-red:hover:not(:disabled) {
+    background: #e23449;
+    border-color: #ff6574;
+  }
+  .btn-big {
+    min-height: 46px;
+    font-size: 16px;
+    width: 100%;
+  }
+  .btn-square {
+    min-width: 28px;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  /* Umschalter (Ein/Aus) */
+  .switch {
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 20px;
+    background: var(--color-button);
+    border: 2px solid var(--color-button-edge);
+    cursor: pointer;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--color-light);
+  }
+  .switch[aria-checked="true"] {
+    background: var(--color-red-button);
+    border-color: var(--color-red-edge);
+  }
+  .switch[aria-checked="true"]::after {
+    left: 20px;
+    background: var(--color-text);
+  }
+
+  /* Auswahl mit zwei oder drei Optionen (native Radios, Pfeiltasten gehen von selbst) */
+  .seg {
+    display: flex;
+  }
+  .seg-item {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    padding: 2px 8px;
+    background: var(--color-button);
+    border: 2px solid var(--color-button-edge);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--color-light);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg-item + .seg-item {
+    margin-left: -2px;
+  }
+  .seg-item:hover {
+    background: #393940;
+  }
+  .seg-item:has(input:checked) {
+    z-index: 1;
+    background: var(--color-red-button);
+    border-color: var(--color-red-edge);
+    box-shadow: inset 0 2px #ff5b6b;
+    color: var(--color-text);
+  }
+  .seg-item:has(input:focus-visible) {
+    z-index: 2;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+  .seg-item input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .seg-sm .seg-item {
+    min-height: 20px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .caption {
+    font: 500 11px/1.2 var(--font-mono);
+    color: var(--color-light);
+  }
+
+  /* Slider mit eckigem Griff. --p (0 bis 1) steuert die Füllung. */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    --thumb: 14px;
+    --fill: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, 0));
+  }
+  .slider:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .slider::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    height: 12px;
+    border: 2px solid var(--color-button-edge);
+    background: linear-gradient(
+      to right,
+      var(--fill-color, var(--color-red-button)) var(--fill),
+      var(--color-button) var(--fill)
+    );
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: 22px;
+    margin-top: -5px;
+    background: var(--color-text);
+    border: 2px solid #09090c;
+    box-shadow:
+      inset 0 2px #ffffff,
+      inset 0 -3px #bcbcc7,
+      0 2px #09090c;
+  }
+  .slider:active::-webkit-slider-thumb {
+    transform: translateY(2px);
+  }
+  .slider::-moz-range-track {
+    box-sizing: border-box;
+    height: 12px;
+    border: 2px solid var(--color-button-edge);
+    background: var(--color-button);
+  }
+  .slider::-moz-range-progress {
+    height: 8px;
+    background: var(--fill-color, var(--color-red-button));
+  }
+  .slider::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: 22px;
+    background: var(--color-text);
+    border: 2px solid #09090c;
+    border-radius: 0;
+  }
+
+  /* Statuswechsel: kurze Einblendung, nur ohne "Bewegung reduzieren" */
+  .status-in {
+    animation: status-in 220ms ease-out;
+  }
+  .toast-in {
+    animation: status-in 160ms ease-out;
+  }
+}
+
+@keyframes status-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-in,
+  .toast-in {
+    animation: none;
+  }
+}
+
+/* Wortmarke: Monocraft zeichnet f und i eine halbe Pixelbreite neben dem Raster und den Punkt
+   in einer ganzen Zelle. Wie auf der Website auf ganze Pixel ziehen (18 px = 2 px je Pixel). */
+.brand-half {
+  position: relative;
+  left: calc(-1em / 18);
+}
+.brand-dot {
+  margin-inline: calc(-1em / 9);
+}
